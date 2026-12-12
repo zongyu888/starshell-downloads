@@ -7,23 +7,33 @@
 本仓库**只提供编译好的安装包，不含任何源代码**。
 系统要求：Windows 10 / 11（x64）。安装包已内置运行所需服务，不需要另装 Java / Node / 数据库。
 
-## 当前版本 v1.0.3
+## 当前版本 v1.0.4
 
 | 平台 | 下载 |
 | --- | --- |
-| GitHub | [StarShell-Setup-1.0.3-x64.exe（约 104 MB，单文件）](https://github.com/zongyu888/starshell-downloads/releases/download/v1.0.3/StarShell-Setup-1.0.3-x64.exe) |
-| Gitee（国内备用） | [前往 Gitee 发行版](https://gitee.com/zongyu_xyz/starshell-desktop/releases/tag/v1.0.3)（单附件 100 MB 限制，安装包拆成两个分卷，附 `merge.bat`） |
+| GitHub | [StarShell-Setup-1.0.4-x64.exe（约 104 MB，单文件）](https://github.com/zongyu888/starshell-downloads/releases/download/v1.0.4/StarShell-Setup-1.0.4-x64.exe) |
+| Gitee（国内备用） | [前往 Gitee 发行版](https://gitee.com/zongyu_xyz/starshell-desktop/releases/tag/v1.0.4)（单附件 100 MB 限制，安装包拆成两个分卷，附 `merge.bat`） |
 
-SHA-256：`593b96d8ba274c9c253d2e8c89b65494a1bf0fdec24e10fb73f2090d3955ef40`
+SHA-256：`5e72cd025001df9a6a75e278ce62103fbd5433aa01965c857d120e6a2397d9cf`
+文件大小：109,034,618 字节（约 104 MB）
 
 ## 安装
 
-1. 下载后双击 `StarShell-Setup-1.0.3-x64.exe`。
+1. 下载后双击 `StarShell-Setup-1.0.4-x64.exe`。
 2. 出现 SmartScreen 时点「更多信息」→「仍要运行」。
 3. 向导最后一步可勾选：创建桌面快捷方式（默认勾选）、开机自动启动、安装完成后立即启动。
 4. 建议右键快捷方式 →「以管理员身份运行」。
 
 Gitee 分卷下载：把 `.001`、`.002`、`merge.bat` 放到同一文件夹，双击 `merge.bat` 合并后再安装。
+
+## v1.0.4 更新内容
+
+- **内置 MCP 服务端**：客户端里的 AI 能力可被 WorkBuddy / Claude / Cursor 等外部 AI 客户端接入（Streamable HTTP + JSON-RPC），共用同一条 SSH 连接池；带令牌白名单、只读模式与危险命令拦截。
+- **一键体检**：12 项 Linux 巡检（磁盘、inode、僵尸进程、失败单元、SSH 配置、时间同步、重启待办、只读文件系统、关键服务等）一次跑完，100 分制规则评分，只出建议不改系统。
+- **更省 token**：提示词前缀逐字节稳定，多轮对话实测缓存命中 72%~95%；上下文裁剪带痕迹标记，不再切断用户原话。
+- **提问不再被当命令**：新增 8 类意图识别，闲聊与咨询不会触发终端执行。
+- **未连服务器不允许对话**：会给出引导条与「连接服务器」按钮。
+- **限流退避**：模型返回 429 时指数退避，不再固定空等 90 秒，配置也不会因限流而保存失败。
 
 ## 首次使用
 
@@ -34,3 +44,11 @@ Gitee 分卷下载：把 `.001`、`.002`、`merge.bat` 放到同一文件夹，�
 
 - 本仓库没有任何源码、配置密钥或服务器地址，只有安装程序和说明文档。
 - 安装包内的密钥在首次安装时随机生成，不复用任何固定密钥。
+- 历史版本：v1.0.3 仍保留在 Releases 中。
+
+## 历史版本
+
+| 版本 | 说明 |
+| --- | --- |
+| v1.0.4 | 当前版本：MCP 服务端、一键体检、意图识别、上下文缓存优化 |
+| v1.0.3 | 自定义安装完成页、代码加固、本机/云端模式切换 |
